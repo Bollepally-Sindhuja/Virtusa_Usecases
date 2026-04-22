@@ -1,1 +1,1 @@
-Projects on Java,Python and Sql
+Projects in Java,Python and Sql
