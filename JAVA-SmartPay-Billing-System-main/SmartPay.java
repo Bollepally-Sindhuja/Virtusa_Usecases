@@ -1,8 +1,8 @@
 import java.util.Scanner;
+
 interface Billable {
     double calculateTotal(double units);
 }
-
 class ElectricityBill implements Billable {
     public double calculateTotal(double units) {
         if (units <= 100) {
@@ -14,7 +14,6 @@ class ElectricityBill implements Billable {
         }
     }
 }
-
 class WaterBill implements Billable {
     public double calculateTotal(double units) {
         if (units <= 100) {
@@ -26,7 +25,6 @@ class WaterBill implements Billable {
         }
     }
 }
-
 public class SmartPay {
     public static void main(String[] args) {
 
@@ -39,6 +37,7 @@ public class SmartPay {
             try {
                 System.out.print("Enter Customer Name (or type Exit): ");
                 String name = sc.nextLine();
+
                 if (name.equalsIgnoreCase("Exit")) {
                     System.out.println("Exiting...");
                     break;
@@ -46,21 +45,24 @@ public class SmartPay {
                 System.out.println("\n--- Electricity Bill ---");
                 System.out.print("Enter Previous Reading: ");
                 double ePrev = sc.nextDouble();
+
                 System.out.print("Enter Current Reading: ");
                 double eCurr = sc.nextDouble();
 
                 System.out.println("\n--- Water Bill ---");
                 System.out.print("Enter Previous Reading: ");
                 double wPrev = sc.nextDouble();
+
                 System.out.print("Enter Current Reading: ");
                 double wCurr = sc.nextDouble();
 
-                sc.nextLine(); 
+                sc.nextLine();
 
                 if (ePrev < 0 || eCurr < 0 || wPrev < 0 || wCurr < 0) {
                     System.out.println("Error: Readings cannot be negative\n");
                     continue;
                 }
+
                 if (eCurr < ePrev || wCurr < wPrev) {
                     System.out.println("Error: Current reading cannot be less than previous reading\n");
                     continue;
@@ -72,22 +74,28 @@ public class SmartPay {
                 double eTotal = electricity.calculateTotal(eUnits);
                 double wTotal = water.calculateTotal(wUnits);
 
-                double total = eTotal + wTotal;
-                double tax = total * 0.1;
-                double finalAmount = total + tax;
+                double eTax = eTotal * 0.1;
+                double wTax = wTotal * 0.05;
+
+                double eFinal = eTotal + eTax;
+                double wFinal = wTotal + wTax;
+
+                double finalAmount = eFinal + wFinal;
 
                 System.out.println("\n----- DIGITAL RECEIPT -----");
                 System.out.println("Customer Name      : " + name);
 
                 System.out.println("\nElectricity Units  : " + eUnits);
                 System.out.println("Electricity Bill   : $" + eTotal);
+                System.out.println("Electricity Tax    : $" + eTax);
+                System.out.println("Electricity Total  : $" + eFinal);
 
                 System.out.println("\nWater Units        : " + wUnits);
                 System.out.println("Water Bill         : $" + wTotal);
+                System.out.println("Water Tax          : $" + wTax);
+                System.out.println("Water Total        : $" + wFinal);
 
-                System.out.println("\nCombined Bill      : $" + total);
-                System.out.println("Tax (10%)          : $" + tax);
-                System.out.println("Final Amount       : $" + finalAmount);
+                System.out.println("\nFinal Amount       : $" + finalAmount);
                 System.out.println("---------------------------\n");
 
             } catch (Exception e) {
@@ -95,7 +103,6 @@ public class SmartPay {
                 sc.nextLine();
             }
         }
-
         sc.close();
     }
 }
