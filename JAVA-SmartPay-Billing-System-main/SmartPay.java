@@ -38,6 +38,11 @@ public class SmartPay {
                 System.out.print("Enter Customer Name (or type Exit): ");
                 String name = sc.nextLine();
 
+                if (name.trim().isEmpty()) {
+                    System.out.println("Error: Customer name cannot be empty\n");
+                    continue;
+                }
+
                 if (name.equalsIgnoreCase("Exit")) {
                     System.out.println("Exiting...");
                     break;
