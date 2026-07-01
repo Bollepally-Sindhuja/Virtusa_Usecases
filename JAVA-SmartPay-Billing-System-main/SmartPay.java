@@ -38,8 +38,8 @@ public class SmartPay {
                 System.out.print("Enter Customer Name (or type Exit): ");
                 String name = sc.nextLine();
 
-                if (name.trim().isEmpty()) {
-                    System.out.println("Error: Customer name cannot be empty\n");
+                if (!name.matches("[a-zA-Z ]+")) {
+                    System.out.println("Error: Customer name should contain only alphabets\n");
                     continue;
                 }
 
@@ -91,16 +91,16 @@ public class SmartPay {
                 System.out.println("Customer Name      : " + name);
 
                 System.out.println("\nElectricity Units  : " + eUnits);
-                System.out.println("Electricity Bill   : $" + eTotal);
-                System.out.println("Electricity Tax    : $" + eTax);
-                System.out.println("Electricity Total  : $" + eFinal);
+                System.out.println("Electricity Bill   : Rs." + eTotal);
+                System.out.println("Electricity Tax    : Rs." + eTax);
+                System.out.println("Electricity Total  : Rs." + eFinal);
 
                 System.out.println("\nWater Units        : " + wUnits);
-                System.out.println("Water Bill         : $" + wTotal);
-                System.out.println("Water Tax          : $" + wTax);
-                System.out.println("Water Total        : $" + wFinal);
+                System.out.println("Water Bill         : Rs." + wTotal);
+                System.out.println("Water Tax          : Rs." + wTax);
+                System.out.println("Water Total        : Rs." + wFinal);
 
-                System.out.println("\nFinal Amount       : $" + finalAmount);
+                System.out.println("\nFinal Amount       : Rs." + finalAmount);
                 System.out.println("---------------------------\n");
 
             } catch (Exception e) {
